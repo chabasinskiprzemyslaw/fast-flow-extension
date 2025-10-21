@@ -1,0 +1,124 @@
+{
+  "name": "fast-flow",
+  "displayName": "fast flow",
+  "description": "",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:fsharp"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "fsharpViz.generateMermaid",
+        "title": "Fast flow: Generate Mermaid diagram"
+      },
+      {
+        "command": "fsharpViz.generateMermaidAI",
+        "title": "Fast flow: Generate Mermaid diagram by AI"
+      },
+      {
+        "command": "fsharpViz.configureAIModel",
+        "title": "Fast flow: Configure AI Model"
+      },
+      {
+        "command": "fsharpViz.explainSyntax",
+        "title": "Fast flow: Explain Syntax"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "fsharpViz.generateMermaid",
+          "when": "resourceLangId == fsharp",
+          "group": "navigation@3"
+        },
+        {
+          "command": "fsharpViz.generateMermaidAI",
+          "when": "resourceLangId == fsharp",
+          "group": "navigation@4"
+        },
+        {
+          "command": "fsharpViz.explainSyntax",
+          "when": "resourceLangId == fsharp && editorHasSelection",
+          "group": "navigation@5"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "fsharpViz.configureAIModel",
+          "when": "true"
+        },
+        {
+          "command": "fsharpViz.explainSyntax",
+          "when": "editorLangId == fsharp"
+        }
+      ]
+    },
+    "configuration": {
+      "properties": {
+        "fsharpViz.maxIdentifiers": {
+          "type": "number",
+          "default": 50,
+          "description": "Safety cap for how many identifiers we attempt to include in the call graph."
+        },
+        "fsharpViz.aiModel": {
+          "type": "string",
+          "default": "claude-3-5-sonnet-20241022",
+          "enum": [
+            "claude-3-5-sonnet-20241022",
+            "gpt-4o",
+            "gpt-4",
+            "gpt-3.5-turbo"
+          ],
+          "enumDescriptions": [
+            "Claude 3.5 Sonnet (Anthropic) - Recommended",
+            "GPT-4o (OpenAI)",
+            "GPT-4 (OpenAI)",
+            "GPT-3.5 Turbo (OpenAI)"
+          ],
+          "description": "AI model to use for generating Mermaid diagrams"
+        },
+        "fsharpViz.enableAIFallback": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable automatic fallback to template when AI generation fails"
+        },
+        "fsharpViz.showNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show notifications when diagrams are generated"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.18.11",
+    "@types/vscode": "^1.105.0",
+    "@types/web": "^0.0.281",
+    "@typescript-eslint/eslint-plugin": "^8.39.0",
+    "@typescript-eslint/parser": "^8.39.0",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.32.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "mermaid": "^11.12.0"
+  }
+}
